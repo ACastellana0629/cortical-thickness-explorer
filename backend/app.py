@@ -205,3 +205,6 @@ def predict(request: PredictionRequest):
             "This prediction is not a medical diagnosis."
         ),
     }
+# HW4 is additive: keep the original HW2 /predict endpoint unchanged.
+from backend.hw4_api import router as hw4_router
+app.include_router(hw4_router)

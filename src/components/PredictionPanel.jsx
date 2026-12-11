@@ -24,6 +24,8 @@ function PredictionPanel() {
   const [metrics, setMetrics] = useState(null);
   const [selectedProfileId, setSelectedProfileId] = useState("");
   const [prediction, setPrediction] = useState(null);
+  const [selectedModel, setSelectedModel] = useState("hw4");
+  const [hw4Comparison, setHw4Comparison] = useState(null);
   const [loading, setLoading] = useState(true);
   const [predicting, setPredicting] = useState(false);
   const [error, setError] = useState("");
@@ -54,6 +56,10 @@ function PredictionPanel() {
     }
 
     loadModelData();
+    fetch(`${API_BASE_URL}/hw4/comparison`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rows) => setHw4Comparison(rows))
+      .catch(() => {});
   }, []);
 
   const selectedProfile = useMemo(
@@ -74,7 +80,8 @@ function PredictionPanel() {
     setError("");
 
     try {
-      const response = await fetch(`${API_BASE_URL}/predict`, {
+      const route = selectedModel === "hw4" ? "/predict-hw4" : "/predict";
+      const response = await fetch(`${API_BASE_URL}${route}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -130,7 +137,7 @@ function PredictionPanel() {
 
         <div className="model-status">
           <span className="status-light" />
-          PyTorch MLP ready
+          {selectedModel === "hw4" ? "Anatomy-aware model" : "HW2 MLP"}
         </div>
       </div>
 
@@ -143,6 +150,16 @@ function PredictionPanel() {
       <div className="prediction-grid">
         <div className="prediction-console">
           <p className="console-label">01 / Select input profile</p>
+          <label className="profile-selector">
+            Prediction model
+            <select
+              value={selectedModel}
+              onChange={(event) => { setSelectedModel(event.target.value); setPrediction(null); setError(""); }}
+            >
+              <option value="hw4">HW4 — Anatomy-aware</option>
+              <option value="hw2">HW2 — Original MLP</option>
+            </select>
+          </label>
 
           <label className="profile-selector">
             Aggregate cortical pattern
@@ -237,6 +254,22 @@ function PredictionPanel() {
         </div>
       </div>
 
+      {hw4Comparison && (
+        <div className="training-monitor">
+          <p className="console-label">04 / HW4 architecture comparison</p>
+          <h3>Three-seed evaluation (same held-out test split)</h3>
+          <div className="metric-cards">
+            {hw4Comparison.map((entry) => (
+              <div key={entry.architecture}>
+                <span>{entry.architecture.replaceAll("_", " ")}</span>
+                <strong>{formatPercent(entry.test_accuracy_mean)} accuracy</strong>
+                <small>Macro F1 {entry.test_macro_f1_mean.toFixed(3)} · MCI recall {formatPercent(entry.test_mci_recall_mean)}</small>
+              </div>
+            ))}
+          </div>
+          <p className="model-limitation">Test results are exploratory; anatomy did not outperform baseline on mean validation macro F1. Demonstration profiles are aggregate patterns, not actual held-out participants.</p>
+        </div>
+      )}
       <div className="training-monitor">
         <div className="monitor-heading">
           <div>
