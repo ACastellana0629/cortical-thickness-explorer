@@ -1,0 +1,705 @@
+{
+  "cohort_aggregate": {
+    "total_observations": 905,
+    "feature_count": 68,
+    "excluded_zero_observations": 1,
+    "class_counts": {
+      "CN": 477,
+      "MCI": 261,
+      "AD_TRAJECTORY": 167
+    }
+  },
+  "split_sizes": {
+    "train": 633,
+    "validation": 136,
+    "test": 136
+  },
+  "label_order": [
+    "CN",
+    "MCI",
+    "AD_TRAJECTORY"
+  ],
+  "fixed_split_seed": 42,
+  "training_seeds": [
+    42,
+    123,
+    2026
+  ],
+  "anatomy_groups": {
+    "frontal": [
+      "caudalmiddlefrontal",
+      "rostralmiddlefrontal",
+      "superiorfrontal",
+      "frontalpole",
+      "lateralorbitofrontal",
+      "medialorbitofrontal",
+      "parsopercularis",
+      "parsorbitalis",
+      "parstriangularis",
+      "precentral"
+    ],
+    "temporal": [
+      "bankssts",
+      "entorhinal",
+      "fusiform",
+      "inferiortemporal",
+      "middletemporal",
+      "parahippocampal",
+      "superiortemporal",
+      "temporalpole",
+      "transversetemporal"
+    ],
+    "parietal": [
+      "inferiorparietal",
+      "postcentral",
+      "precuneus",
+      "superiorparietal",
+      "supramarginal",
+      "paracentral"
+    ],
+    "occipital": [
+      "cuneus",
+      "lateraloccipital",
+      "lingual",
+      "pericalcarine"
+    ],
+    "cingulate_insula": [
+      "caudalanteriorcingulate",
+      "isthmuscingulate",
+      "posteriorcingulate",
+      "rostralanteriorcingulate",
+      "insula"
+    ]
+  },
+  "random_group_ablation": {
+    "frontal": [
+      "isthmuscingulate",
+      "parsorbitalis",
+      "middletemporal",
+      "superiorfrontal",
+      "fusiform",
+      "rostralanteriorcingulate",
+      "rostralmiddlefrontal",
+      "parstriangularis",
+      "superiorparietal",
+      "lateralorbitofrontal"
+    ],
+    "temporal": [
+      "caudalmiddlefrontal",
+      "frontalpole",
+      "bankssts",
+      "lingual",
+      "parahippocampal",
+      "postcentral",
+      "caudalanteriorcingulate",
+      "supramarginal",
+      "cuneus"
+    ],
+    "parietal": [
+      "inferiortemporal",
+      "transversetemporal",
+      "entorhinal",
+      "medialorbitofrontal",
+      "precentral",
+      "posteriorcingulate"
+    ],
+    "occipital": [
+      "inferiorparietal",
+      "insula",
+      "lateraloccipital",
+      "parsopercularis"
+    ],
+    "cingulate_insula": [
+      "temporalpole",
+      "precuneus",
+      "paracentral",
+      "pericalcarine",
+      "superiortemporal"
+    ]
+  },
+  "chosen_anatomy_checkpoint_seed_by_validation_f1": 2026,
+  "important_limitations": [
+    "Row-level splitting may allow multiple scans from one participant to cross partitions.",
+    "Same historical test set has been examined for previous homeworks; results are exploratory.",
+    "Three seeds are not enough to claim clinical or statistical superiority.",
+    "Cortical-thickness classifications are research-only, not medical diagnoses."
+  ],
+  "results": [
+    {
+      "architecture": "hw2_baseline",
+      "seed": 42,
+      "parameters": 2787,
+      "best_epoch": 42,
+      "validation": {
+        "loss": 0.8455424904823303,
+        "accuracy": 0.5882352941176471,
+        "balanced_accuracy": 0.49744131455399065,
+        "macro_f1": 0.4908409491742825,
+        "mci_recall": 0.125,
+        "recall_per_group": {
+          "CN": 0.8873239436619719,
+          "MCI": 0.125,
+          "AD_TRAJECTORY": 0.48
+        },
+        "confusion_matrix": [
+          [
+            63,
+            6,
+            2
+          ],
+          [
+            32,
+            5,
+            3
+          ],
+          [
+            10,
+            3,
+            12
+          ]
+        ]
+      },
+      "test": {
+        "loss": 0.9543187618255615,
+        "accuracy": 0.5588235294117647,
+        "balanced_accuracy": 0.46239316239316236,
+        "macro_f1": 0.4576812039508638,
+        "mci_recall": 0.15384615384615385,
+        "recall_per_group": {
+          "CN": 0.8333333333333334,
+          "MCI": 0.15384615384615385,
+          "AD_TRAJECTORY": 0.4
+        },
+        "confusion_matrix": [
+          [
+            60,
+            8,
+            4
+          ],
+          [
+            29,
+            6,
+            4
+          ],
+          [
+            12,
+            3,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "architecture": "anatomy_aware",
+      "seed": 42,
+      "parameters": 3507,
+      "best_epoch": 34,
+      "validation": {
+        "loss": 0.7994945049285889,
+        "accuracy": 0.5955882352941176,
+        "balanced_accuracy": 0.48758215962441315,
+        "macro_f1": 0.4462430718244672,
+        "mci_recall": 0.025,
+        "recall_per_group": {
+          "CN": 0.9577464788732394,
+          "MCI": 0.025,
+          "AD_TRAJECTORY": 0.48
+        },
+        "confusion_matrix": [
+          [
+            68,
+            1,
+            2
+          ],
+          [
+            35,
+            1,
+            4
+          ],
+          [
+            11,
+            2,
+            12
+          ]
+        ]
+      },
+      "test": {
+        "loss": 0.8802462220191956,
+        "accuracy": 0.5955882352941176,
+        "balanced_accuracy": 0.4903276353276353,
+        "macro_f1": 0.4825436908770242,
+        "mci_recall": 0.1282051282051282,
+        "recall_per_group": {
+          "CN": 0.9027777777777778,
+          "MCI": 0.1282051282051282,
+          "AD_TRAJECTORY": 0.44
+        },
+        "confusion_matrix": [
+          [
+            65,
+            5,
+            2
+          ],
+          [
+            30,
+            5,
+            4
+          ],
+          [
+            9,
+            5,
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "architecture": "random_groups",
+      "seed": 42,
+      "parameters": 3507,
+      "best_epoch": 26,
+      "validation": {
+        "loss": 0.806064248085022,
+        "accuracy": 0.625,
+        "balanced_accuracy": 0.5359154929577464,
+        "macro_f1": 0.49285795846904207,
+        "mci_recall": 0.05,
+        "recall_per_group": {
+          "CN": 0.9577464788732394,
+          "MCI": 0.05,
+          "AD_TRAJECTORY": 0.6
+        },
+        "confusion_matrix": [
+          [
+            68,
+            1,
+            2
+          ],
+          [
+            33,
+            2,
+            5
+          ],
+          [
+            10,
+            0,
+            15
+          ]
+        ]
+      },
+      "test": {
+        "loss": 0.892874538898468,
+        "accuracy": 0.6029411764705882,
+        "balanced_accuracy": 0.5045299145299146,
+        "macro_f1": 0.47632850241545893,
+        "mci_recall": 0.07692307692307693,
+        "recall_per_group": {
+          "CN": 0.9166666666666666,
+          "MCI": 0.07692307692307693,
+          "AD_TRAJECTORY": 0.52
+        },
+        "confusion_matrix": [
+          [
+            66,
+            2,
+            4
+          ],
+          [
+            32,
+            3,
+            4
+          ],
+          [
+            10,
+            2,
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "architecture": "hw2_baseline",
+      "seed": 123,
+      "parameters": 2787,
+      "best_epoch": 45,
+      "validation": {
+        "loss": 0.8562921285629272,
+        "accuracy": 0.6102941176470589,
+        "balanced_accuracy": 0.5115258215962442,
+        "macro_f1": 0.5085470085470085,
+        "mci_recall": 0.125,
+        "recall_per_group": {
+          "CN": 0.9295774647887324,
+          "MCI": 0.125,
+          "AD_TRAJECTORY": 0.48
+        },
+        "confusion_matrix": [
+          [
+            66,
+            4,
+            1
+          ],
+          [
+            33,
+            5,
+            2
+          ],
+          [
+            10,
+            3,
+            12
+          ]
+        ]
+      },
+      "test": {
+        "loss": 0.9568093419075012,
+        "accuracy": 0.5294117647058824,
+        "balanced_accuracy": 0.4408262108262108,
+        "macro_f1": 0.43552845528455286,
+        "mci_recall": 0.07692307692307693,
+        "recall_per_group": {
+          "CN": 0.8055555555555556,
+          "MCI": 0.07692307692307693,
+          "AD_TRAJECTORY": 0.44
+        },
+        "confusion_matrix": [
+          [
+            58,
+            12,
+            2
+          ],
+          [
+            33,
+            3,
+            3
+          ],
+          [
+            12,
+            2,
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "architecture": "anatomy_aware",
+      "seed": 123,
+      "parameters": 3507,
+      "best_epoch": 29,
+      "validation": {
+        "loss": 0.7965688109397888,
+        "accuracy": 0.625,
+        "balanced_accuracy": 0.5359154929577464,
+        "macro_f1": 0.5053424836033531,
+        "mci_recall": 0.05,
+        "recall_per_group": {
+          "CN": 0.9577464788732394,
+          "MCI": 0.05,
+          "AD_TRAJECTORY": 0.6
+        },
+        "confusion_matrix": [
+          [
+            68,
+            3,
+            0
+          ],
+          [
+            34,
+            2,
+            4
+          ],
+          [
+            9,
+            1,
+            15
+          ]
+        ]
+      },
+      "test": {
+        "loss": 0.8798621892929077,
+        "accuracy": 0.6102941176470589,
+        "balanced_accuracy": 0.5122079772079772,
+        "macro_f1": 0.5108449602831625,
+        "mci_recall": 0.15384615384615385,
+        "recall_per_group": {
+          "CN": 0.9027777777777778,
+          "MCI": 0.15384615384615385,
+          "AD_TRAJECTORY": 0.48
+        },
+        "confusion_matrix": [
+          [
+            65,
+            4,
+            3
+          ],
+          [
+            31,
+            6,
+            2
+          ],
+          [
+            10,
+            3,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "architecture": "random_groups",
+      "seed": 123,
+      "parameters": 3507,
+      "best_epoch": 27,
+      "validation": {
+        "loss": 0.7895364761352539,
+        "accuracy": 0.625,
+        "balanced_accuracy": 0.5359154929577464,
+        "macro_f1": 0.5046254898713914,
+        "mci_recall": 0.05,
+        "recall_per_group": {
+          "CN": 0.9577464788732394,
+          "MCI": 0.05,
+          "AD_TRAJECTORY": 0.6
+        },
+        "confusion_matrix": [
+          [
+            68,
+            2,
+            1
+          ],
+          [
+            35,
+            2,
+            3
+          ],
+          [
+            9,
+            1,
+            15
+          ]
+        ]
+      },
+      "test": {
+        "loss": 0.9180067181587219,
+        "accuracy": 0.5588235294117647,
+        "balanced_accuracy": 0.4467236467236468,
+        "macro_f1": 0.419286681080701,
+        "mci_recall": 0.05128205128205128,
+        "recall_per_group": {
+          "CN": 0.8888888888888888,
+          "MCI": 0.05128205128205128,
+          "AD_TRAJECTORY": 0.4
+        },
+        "confusion_matrix": [
+          [
+            64,
+            5,
+            3
+          ],
+          [
+            32,
+            2,
+            5
+          ],
+          [
+            12,
+            3,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "architecture": "hw2_baseline",
+      "seed": 2026,
+      "parameters": 2787,
+      "best_epoch": 48,
+      "validation": {
+        "loss": 0.8531215190887451,
+        "accuracy": 0.6102941176470589,
+        "balanced_accuracy": 0.5165258215962442,
+        "macro_f1": 0.5084742209691112,
+        "mci_recall": 0.1,
+        "recall_per_group": {
+          "CN": 0.9295774647887324,
+          "MCI": 0.1,
+          "AD_TRAJECTORY": 0.52
+        },
+        "confusion_matrix": [
+          [
+            66,
+            5,
+            0
+          ],
+          [
+            33,
+            4,
+            3
+          ],
+          [
+            9,
+            3,
+            13
+          ]
+        ]
+      },
+      "test": {
+        "loss": 0.9749128818511963,
+        "accuracy": 0.5367647058823529,
+        "balanced_accuracy": 0.4367521367521368,
+        "macro_f1": 0.42303992303992305,
+        "mci_recall": 0.07692307692307693,
+        "recall_per_group": {
+          "CN": 0.8333333333333334,
+          "MCI": 0.07692307692307693,
+          "AD_TRAJECTORY": 0.4
+        },
+        "confusion_matrix": [
+          [
+            60,
+            9,
+            3
+          ],
+          [
+            32,
+            3,
+            4
+          ],
+          [
+            12,
+            3,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "architecture": "anatomy_aware",
+      "seed": 2026,
+      "parameters": 3507,
+      "best_epoch": 31,
+      "validation": {
+        "loss": 0.7878393530845642,
+        "accuracy": 0.6323529411764706,
+        "balanced_accuracy": 0.5406103286384977,
+        "macro_f1": 0.5053513758774387,
+        "mci_recall": 0.05,
+        "recall_per_group": {
+          "CN": 0.971830985915493,
+          "MCI": 0.05,
+          "AD_TRAJECTORY": 0.6
+        },
+        "confusion_matrix": [
+          [
+            69,
+            1,
+            1
+          ],
+          [
+            34,
+            2,
+            4
+          ],
+          [
+            7,
+            3,
+            15
+          ]
+        ]
+      },
+      "test": {
+        "loss": 0.8770752549171448,
+        "accuracy": 0.5735294117647058,
+        "balanced_accuracy": 0.4638176638176638,
+        "macro_f1": 0.44737542490794363,
+        "mci_recall": 0.10256410256410256,
+        "recall_per_group": {
+          "CN": 0.8888888888888888,
+          "MCI": 0.10256410256410256,
+          "AD_TRAJECTORY": 0.4
+        },
+        "confusion_matrix": [
+          [
+            64,
+            5,
+            3
+          ],
+          [
+            30,
+            4,
+            5
+          ],
+          [
+            11,
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "architecture": "random_groups",
+      "seed": 2026,
+      "parameters": 3507,
+      "best_epoch": 26,
+      "validation": {
+        "loss": 0.8006093502044678,
+        "accuracy": 0.6102941176470589,
+        "balanced_accuracy": 0.5265258215962442,
+        "macro_f1": 0.49157015453998903,
+        "mci_recall": 0.05,
+        "recall_per_group": {
+          "CN": 0.9295774647887324,
+          "MCI": 0.05,
+          "AD_TRAJECTORY": 0.6
+        },
+        "confusion_matrix": [
+          [
+            66,
+            3,
+            2
+          ],
+          [
+            34,
+            2,
+            4
+          ],
+          [
+            8,
+            2,
+            15
+          ]
+        ]
+      },
+      "test": {
+        "loss": 0.8871878981590271,
+        "accuracy": 0.5955882352941176,
+        "balanced_accuracy": 0.4894586894586895,
+        "macro_f1": 0.49256976545112136,
+        "mci_recall": 0.1794871794871795,
+        "recall_per_group": {
+          "CN": 0.8888888888888888,
+          "MCI": 0.1794871794871795,
+          "AD_TRAJECTORY": 0.4
+        },
+        "confusion_matrix": [
+          [
+            64,
+            5,
+            3
+          ],
+          [
+            30,
+            7,
+            2
+          ],
+          [
+            11,
+            4,
+            10
+          ]
+        ]
+      }
+    }
+  ]
+}

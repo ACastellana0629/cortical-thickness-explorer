@@ -11,9 +11,18 @@ import {
   YAxis,
 } from "recharts";
 import "./App.css";
+import hw4Groups from "./data/hw4_groups.json";
 import AnnotationPanel from "./components/AnnotationPanel";
 import PredictionPanel from "./components/PredictionPanel";
 import SystemBackdrop from "./components/SystemBackdrop";
+
+const ANATOMY_LABELS = {
+  frontal: "Frontal",
+  temporal: "Temporal",
+  parietal: "Parietal",
+  occipital: "Occipital",
+  cingulate_insula: "Cingulate + Insula",
+};
 
 const GROUP_LABELS = {
   CN: "Cognitively Normal",
@@ -61,6 +70,7 @@ function BrainPrototype({
   selectedGroup,
   selectedRegion,
   onSelectRegion,
+  focusedAnatomy,
 }) {
   return (
     <>
@@ -91,6 +101,8 @@ function BrainPrototype({
         {regions.map((region, index) => {
           const value = region.groups[selectedGroup].mean;
           const isSelected = selectedRegion?.id === region.id;
+          const isDimmed = focusedAnatomy !== "all" &&
+            !hw4Groups[focusedAnatomy].includes(region.region);
 
           return (
             <mesh
@@ -105,6 +117,8 @@ function BrainPrototype({
               <sphereGeometry args={[0.115, 20, 20]} />
               <meshStandardMaterial
                 color={isSelected ? "#ffffff" : thicknessColor(value)}
+                transparent={isDimmed}
+                opacity={isDimmed ? 0.12 : 1}
                 emissive={isSelected ? "#7dd3fc" : "#000000"}
                 emissiveIntensity={isSelected ? 0.75 : 0}
                 roughness={0.35}
@@ -130,6 +144,7 @@ function App() {
   const [loadingError, setLoadingError] = useState("");
   const [selectedGroup, setSelectedGroup] = useState("CN");
   const [selectedRegion, setSelectedRegion] = useState(null);
+  const [focusedAnatomy, setFocusedAnatomy] = useState("all");
 
   useEffect(() => {
     async function loadViewerData() {
@@ -150,6 +165,24 @@ function App() {
 
     loadViewerData();
   }, []);
+
+  // Filter the already-public, aggregate-region index; never load individual-level data.
+  const visibleAnatomyRegions = useMemo(() => {
+    if (!viewerData) return [];
+    if (focusedAnatomy === "all") return viewerData.regions;
+    return viewerData.regions.filter((region) =>
+      hw4Groups[focusedAnatomy].includes(region.region)
+    );
+  }, [viewerData, focusedAnatomy]);
+
+  function chooseAnatomy(nextGroup) {
+    setFocusedAnatomy(nextGroup);
+    if (nextGroup === "all" || !viewerData) return;
+    const first = viewerData.regions.find((region) =>
+      hw4Groups[nextGroup].includes(region.region)
+    );
+    if (first) setSelectedRegion(first);
+  }
 
   const chartData = useMemo(() => {
     if (!selectedRegion) {
@@ -234,6 +267,28 @@ function App() {
         ))}
       </section>
 
+      <section className="hw4-anatomy-panel" aria-label="HW4 anatomical feature groups">
+        <div className="hw4-anatomy-header">
+          <div>
+            <p className="section-label">HW4 / Anatomy-aware network</p>
+            <h2>Explore the five anatomical branches</h2>
+            <p>Each branch processes matching left and right cortical regions with a shared encoder. Select a group to focus its region markers in the schematic 3D viewer.</p>
+          </div>
+          <a className="hw4-model-link" href="#hw4-predictions">Compare model predictions ↓</a>
+        </div>
+        <div className="hw4-anatomy-controls" role="group" aria-label="Focus anatomical region group">
+          <button type="button" className={focusedAnatomy === "all" ? "hw4-anatomy-button active" : "hw4-anatomy-button"} onClick={() => chooseAnatomy("all")}>
+            <strong>All regions</strong><small>34 paired regions</small>
+          </button>
+          {Object.entries(hw4Groups).map(([key, regions]) => (
+            <button type="button" key={key} className={focusedAnatomy === key ? "hw4-anatomy-button active" : "hw4-anatomy-button"} onClick={() => chooseAnatomy(key)}>
+              <strong>{ANATOMY_LABELS[key]}</strong><small>{regions.length} paired regions</small>
+            </button>
+          ))}
+        </div>
+        <p className="hw4-anatomy-explainer">Model design: 5 anatomy-specific branches → shared left/right encoding → combined representation → 3-class prediction. Region positions in the viewer are schematic, not a registered anatomical surface.</p>
+      </section>
+
       <section className="viewer-grid">
         <article className="panel brain-panel">
           <div className="panel-heading">
@@ -254,6 +309,7 @@ function App() {
                 selectedGroup={selectedGroup}
                 selectedRegion={selectedRegion}
                 onSelectRegion={setSelectedRegion}
+                focusedAnatomy={focusedAnatomy}
               />
             </Canvas>
           </div>
@@ -273,6 +329,7 @@ function App() {
 
         <aside className="panel details-panel">
           <p className="section-label">Selected region</p>
+          <p className="hw4-anatomy-focus-caption">{focusedAnatomy === "all" ? "All anatomical branches" : `HW4 branch: ${ANATOMY_LABELS[focusedAnatomy]}`}</p>
           <h2>{selectedRegion.displayName}</h2>
 
           <div className="measurement-card">
@@ -295,7 +352,7 @@ function App() {
                 setSelectedRegion(nextRegion);
               }}
             >
-              {viewerData.regions.map((region) => (
+              {visibleAnatomyRegions.map((region) => (
                 <option key={region.id} value={region.id}>
                   {region.displayName}
                 </option>
@@ -380,7 +437,7 @@ function App() {
         </aside>
       </section>
 
-      <PredictionPanel />
+      <div id="hw4-predictions"><PredictionPanel /></div>
     </main>
   );
 }

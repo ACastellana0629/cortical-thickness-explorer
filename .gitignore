@@ -46,3 +46,5 @@ __pycache__/
 # Local training checkpoints and temporary outputs
 training/checkpoints/
 training/outputs/
+# Local HW4 backups
+hw4/backups/

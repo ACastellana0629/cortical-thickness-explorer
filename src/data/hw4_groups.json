@@ -1,0 +1,46 @@
+{
+  "frontal": [
+    "caudalmiddlefrontal",
+    "rostralmiddlefrontal",
+    "superiorfrontal",
+    "frontalpole",
+    "lateralorbitofrontal",
+    "medialorbitofrontal",
+    "parsopercularis",
+    "parsorbitalis",
+    "parstriangularis",
+    "precentral"
+  ],
+  "temporal": [
+    "bankssts",
+    "entorhinal",
+    "fusiform",
+    "inferiortemporal",
+    "middletemporal",
+    "parahippocampal",
+    "superiortemporal",
+    "temporalpole",
+    "transversetemporal"
+  ],
+  "parietal": [
+    "inferiorparietal",
+    "postcentral",
+    "precuneus",
+    "superiorparietal",
+    "supramarginal",
+    "paracentral"
+  ],
+  "occipital": [
+    "cuneus",
+    "lateraloccipital",
+    "lingual",
+    "pericalcarine"
+  ],
+  "cingulate_insula": [
+    "caudalanteriorcingulate",
+    "isthmuscingulate",
+    "posteriorcingulate",
+    "rostralanteriorcingulate",
+    "insula"
+  ]
+}
